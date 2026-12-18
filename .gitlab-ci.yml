@@ -1,4 +1,4 @@
-image: code.usgs.gov:5001/water/egret:latest
+image: ${CI_REGISTRY_IMAGE}:latest
 
 default:
   tags:
@@ -28,6 +28,37 @@ variables:
   CONNECT_SERVER: $CONNECT_SERVER
   PAGES_OUTDIR: "$CI_PROJECT_DIR/public"
 
+build-image:
+  stage: build
+  cache: []
+  tags:
+    - chs-shared
+    - dind
+  image: ${DEVOPS_REGISTRY}usgs/docker:29
+  services:
+    - name: ${DEVOPS_REGISTRY}usgs/docker:29-dind
+      alias: docker
+  variables:
+    IMAGE_SHA: ${CI_REGISTRY_IMAGE}:${CI_COMMIT_SHORT_SHA}
+    BUILDX_NO_DEFAULT_ATTESTATIONS: "1"
+  rules:
+    - changes:
+        - docker/Dockerfile
+        - .gitlab-ci.yml
+  script:
+    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
+    - docker pull ${CI_REGISTRY_IMAGE}:latest || true
+    - |
+      docker build \
+        --build-arg INTERNAL_GITLAB_REPO="$INTERNAL_GITLAB_REPO" \
+        -f docker/Dockerfile \
+        -t "$IMAGE_SHA" . 
+    - docker push "$IMAGE_SHA"
+    - |
+      if [ "$CI_COMMIT_BRANCH" = "$CI_DEFAULT_BRANCH" ]; then
+        docker tag "$IMAGE_SHA" "${CI_REGISTRY_IMAGE}:latest"
+        docker push "${CI_REGISTRY_IMAGE}:latest"
+      fi
 
 buildcheck:
   stage: check
@@ -35,8 +66,9 @@ buildcheck:
   script:
     - mkdir -p $BUILD_LOGS_DIR
     - R CMD build . --no-manual
-    - R -e 'install.packages(c("EGRET"))'
     - R -e 'devtools::check(document = FALSE, args = "--no-tests", check_dir = Sys.getenv("BUILD_LOGS_DIR"), vignettes = FALSE)'
+  artifacts:
+    expire_in: 1 hour
 
 unittests:
   stage: test
@@ -69,15 +101,16 @@ covertests:
 pages:
   stage: end
   cache: []
-  only: 
-    - main
   script:
-    - Rscript -e 'install.packages(c("EGRET", "parallel"))'
-    - Rscript -e 'pkgdown::build_site(override = list(destination = "public"))'
+    - |
+      Rscript -e '
+        pkgdown::build_site(override = list(destination = "public"))
+        file.copy(from = "./public/articles/logo.png", to = "./public/reference/logo.png")
+        file.copy(from = "./public/articles/logo.png", to = "./public/news/logo.png")'
   artifacts:
     paths:
       - $PAGES_OUTDIR
-    expire_in: 1 week
+    expire_in: 1 hour
     
 Validate Inventory:
     stage: end

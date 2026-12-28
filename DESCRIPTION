@@ -1,7 +1,7 @@
 Package: EGRETci
 Type: Package
 Title: Exploration and Graphics for RivEr Trends Confidence Intervals
-Version: 2.0.5
+Version: 2.0.6
 Authors@R: c(person("Laura", "DeCicco", role = c("aut","cre"),
     email = "ldecicco@usgs.gov",
     comment=c(ORCID="0000-0002-3915-9487")),
@@ -50,6 +50,6 @@ Copyright: This software is in the public domain because it contains materials
     the United States Department of Interior. For more information, see the
     official USGS copyright policy at
     hhttps://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits
-RoxygenNote: 7.3.2
 Encoding: UTF-8
 Roxygen: list(old_usage = TRUE)
+Config/roxygen2/version: 8.1.2

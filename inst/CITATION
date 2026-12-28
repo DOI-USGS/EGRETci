@@ -15,7 +15,7 @@ bibentry(bibtype = "Manual",
     comment=c(ORCID="0000-0002-0881-0919"))),
   title = "EGRETci",
   publisher = "U.S. Geological Survey",
-  year = 2025,
+  year = 2026,
   url = "https://pubs.usgs.gov/tm/04/a10/",
-  textVersion = "Hirsch, R.M., De Cicco, L.A., Archfield, S.A., Murphy, J.C., 2025, Exploration and Graphics for RivEr Trends (EGRET) Uncertainty and Confidence Intervals, version 2.0.5, doi:10.5066/P9CC9JEX"
+  textVersion = "Hirsch, R.M., De Cicco, L.A., Archfield, S.A., Murphy, J.C., 2026, Exploration and Graphics for RivEr Trends (EGRET) Uncertainty and Confidence Intervals, version 2.0.6, doi:10.5066/P9CC9JEX"
 )

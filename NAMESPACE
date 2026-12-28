@@ -25,12 +25,16 @@ export(trendSetUp)
 export(wBT)
 importFrom(EGRET,fluxConst)
 importFrom(binom,binom.bayes)
-importFrom(graphics,abline)
-importFrom(graphics,axis)
-importFrom(graphics,box)
-importFrom(graphics,hist)
-importFrom(graphics,lines)
-importFrom(graphics,title)
-importFrom(stats,aggregate)
-importFrom(stats,na.omit)
-importFrom(stats,quantile)
+importFrom(graphics,
+  abline,
+  axis,
+  box,
+  hist,
+  lines,
+  title
+)
+importFrom(stats,
+  aggregate,
+  na.omit,
+  quantile
+)
